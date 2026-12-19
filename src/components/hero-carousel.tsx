@@ -53,6 +53,14 @@ export function HeroCarousel({ chapters }: { chapters: HeroChapter[] }) {
 
   return (
     <div className="relative h-[100dvh] overflow-hidden bg-ink">
+      {/* Seasonal display only: the original carousel and all navigation remain intact. */}
+      <div className="pwg-christmas-ornaments" aria-hidden="true">
+        <span /><span /><span /><span /><span /><span />
+      </div>
+      <div className="pwg-christmas-signature pointer-events-none absolute inset-x-0 bottom-[7%] z-20 mx-auto flex w-fit max-w-[88%] flex-col items-center px-5 py-3 text-center sm:px-10 sm:py-5">
+        <span className="pwg-christmas-kicker">THE ART OF FESTIVE GIFTING</span>
+        <span className="pwg-christmas-title">Christmas at PWG</span>
+      </div>
       {chapters.map((chapter, index) => {
         const forwardDistance = (index - activeIndex + chapters.length) % chapters.length;
         const loopDistance = Math.min(forwardDistance, chapters.length - forwardDistance);
