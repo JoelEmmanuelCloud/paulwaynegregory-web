@@ -176,3 +176,67 @@ body > footer { border-top-color: rgba(233, 198, 141, .4); background-image: rad
 @media (prefers-reduced-motion: reduce) {
   main > :first-child[class~="h-[100dvh]"]::after { animation: none !important; transform: none; opacity: .25; }
 }
+
+/* Christmas 2026: stronger visual identity, still entirely reversible. */
+body > header .nav-scrim {
+  background-image: linear-gradient(180deg, rgba(9, 37, 28, .98), rgba(11, 30, 23, .86) 52%, transparent 100%);
+}
+body > header {
+  box-shadow: inset 0 3px 0 #c9a36c;
+}
+main > :first-child[class~="h-[100dvh]"]::before {
+  inset: 0;
+  background: linear-gradient(0deg, rgba(34, 9, 15, .70), transparent 36%), radial-gradient(ellipse at 0% 0%, rgba(13, 54, 37, .68), transparent 45%), radial-gradient(ellipse at 100% 0%, rgba(13, 54, 37, .64), transparent 45%);
+  box-shadow: inset 0 0 0 2px rgba(233,198,141,.45), inset 0 0 75px rgba(13,39,29,.35);
+}
+main > :first-child[class~="h-[100dvh]"]::after {
+  background-image: radial-gradient(circle, rgba(255,248,227,.85) 0 1.8px, transparent 2.7px), radial-gradient(circle, rgba(233,198,141,.95) 0 2.2px, transparent 3.1px), radial-gradient(circle, rgba(255,255,255,.72) 0 1px, transparent 1.9px);
+  background-size: 94px 131px, 181px 211px, 71px 107px;
+  mask-image: linear-gradient(90deg, #000, transparent 35%, transparent 65%, #000);
+  animation: pwg-christmas-snow 5s ease-out both;
+}
+@keyframes pwg-christmas-snow {
+  from { transform: translateY(-7%); opacity: .2; }
+  to { transform: translateY(4%); opacity: .72; }
+}
+.pwg-christmas-ornaments { position: absolute; inset: 0; z-index: 11; pointer-events: none; overflow: hidden; }
+.pwg-christmas-ornaments span {
+  position: absolute; top: var(--drop); left: var(--left, auto); right: var(--right, auto);
+  width: var(--size); aspect-ratio: 1; border-radius: 50%;
+  border: 1px solid rgba(247,216,156,.85);
+  background: radial-gradient(circle at 30% 23%, #fff5ba 0%, #e5b95d 13%, #bc8739 40%, #745024 72%, #3c2413 100%);
+  box-shadow: 0 5px 18px rgba(0,0,0,.65), inset -5px -8px 12px rgba(38,20,9,.35);
+}
+.pwg-christmas-ornaments span::before { content: ""; position: absolute; width: 1px; height: 300px; bottom: 100%; left: 50%; background: linear-gradient(#74542e,#f9dba3); }
+.pwg-christmas-ornaments span::after { content: ""; position: absolute; bottom: 98%; left: 38%; width: 24%; height: 13%; border-radius: 2px; background: linear-gradient(90deg,#a07839,#f5d69b,#987239); }
+.pwg-christmas-ornaments span:nth-child(1) { --left: 3%; --drop: 12%; --size: 55px; }
+.pwg-christmas-ornaments span:nth-child(2) { --left: 8%; --drop: 20%; --size: 32px; background: radial-gradient(circle at 28% 25%,#ffbb94,#a73e43 18%,#621e28 65%,#280b14); }
+.pwg-christmas-ornaments span:nth-child(3) { --left: 13%; --drop: 14%; --size: 23px; }
+.pwg-christmas-ornaments span:nth-child(4) { --right: 3%; --drop: 13%; --size: 49px; background: radial-gradient(circle at 28% 25%,#ffbb94,#a73e43 18%,#621e28 65%,#280b14); }
+.pwg-christmas-ornaments span:nth-child(5) { --right: 8%; --drop: 22%; --size: 37px; }
+.pwg-christmas-ornaments span:nth-child(6) { --right: 13%; --drop: 15%; --size: 22px; }
+.pwg-christmas-signature {
+  background: linear-gradient(125deg,rgba(37,12,21,.96),rgba(65,19,31,.94),rgba(37,12,21,.96));
+  border: 1px solid #c9a36c;
+  outline: 1px solid rgba(233,198,141,.5);
+  outline-offset: 5px;
+  box-shadow: 0 12px 45px rgba(0,0,0,.55);
+  color: #fff1d9;
+}
+.pwg-christmas-kicker { font-family: var(--font-body); font-size: clamp(.56rem, 1.1vw, .7rem); font-weight: 600; letter-spacing: .24em; color: #e9c68d; }
+.pwg-christmas-title { font-family: var(--font-display); font-size: clamp(1.65rem, 4.8vw, 3.3rem); line-height: 1.16; font-weight: 400; letter-spacing: -.025em; font-style: italic; }
+main > section[class~="border-y"]:has(> div > .tracked-display) {
+  border-color: #c9a36c;
+  background: linear-gradient(100deg,#12382b 0%,#223b2d 14%,#4b1826 50%,#223b2d 86%,#12382b 100%);
+  box-shadow: inset 0 3px 0 rgba(233,198,141,.28), inset 0 -3px 0 rgba(233,198,141,.28);
+}
+body > footer { background-color: #12291f; background-image: radial-gradient(ellipse at 50% 0%, rgba(172,121,63,.16), transparent 65%); border-top: 1px solid #ba9258; }
+@media (max-width: 639px) {
+  .pwg-christmas-ornaments span { scale: .7; transform-origin: top center; }
+  .pwg-christmas-ornaments span:nth-child(1), .pwg-christmas-ornaments span:nth-child(4) { --drop: 11%; }
+  .pwg-christmas-ornaments span:nth-child(3), .pwg-christmas-ornaments span:nth-child(6) { display: none; }
+  .pwg-christmas-signature { bottom: 9%; }
+  main > :first-child[class~="h-[100dvh]"]::after { mask-image: linear-gradient(90deg,#000,transparent 28%,transparent 72%,#000); }
+}
+@media (max-height: 520px) { .pwg-christmas-signature { bottom: 4%; padding-block: .4rem; } .pwg-christmas-title { font-size: 1.4rem; } }
+@media (prefers-reduced-motion: reduce) { main > :first-child[class~="h-[100dvh]"]::after { animation: none !important; transform: none; opacity: .72; } }
